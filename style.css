@@ -1,0 +1,693 @@
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #080b16;
+    color: #ffffff;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+:root {
+    --blue: #00d4ff;
+    --purple: #9b5cff;
+    --dark: #080b16;
+    --card: rgba(255, 255, 255, 0.045);
+    --border: rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================================
+   2. HEADER AND NAVIGATION
+========================================= */
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 12px 3%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #7600bc;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* NAME - TOP LEFT */
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: white;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    padding: 12px 20px;
+    border-radius: 5px;
+
+    -webkit-text-fill-color: white;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 7px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. ABOUT ME SECTION
+========================================= */
+
+.about-section {
+    min-height: 85vh;
+    padding: 100px 10%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+
+    position: relative;
+}
+
+.about-image {
+    width: 350px;
+    height: 350px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    padding: 8px;
+
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        var(--purple)
+    );
+
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.25);
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 5px solid var(--dark);
+}
+
+.about-content {
+    max-width: 650px;
+}
+
+.about-content h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.about-content h1 span {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.typing-text {
+    font-size: 20px;
+    color: var(--blue);
+    margin-bottom: 25px;
+}
+
+.about-content p {
+    color: #aeb5c9;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.education {
+    margin-top: 25px;
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    background: var(--card);
+    backdrop-filter: blur(15px);
+}
+
+.education h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.education p {
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   4. COMMON SECTION SETTINGS
+========================================= */
+
+section:not(.about-section) {
+    padding: 90px 10%;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+
+    width: 65px;
+    height: 4px;
+
+    margin: 12px auto 0;
+
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    border-radius: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #929bb2;
+    margin-bottom: 55px;
+}
+
+
+/* =========================================
+   5. SKILLS SECTION
+========================================= */
+
+.skills-section {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 22px;
+}
+
+.skill-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+    display: block;
+    transition: 0.3s;
+}
+
+.skill-card:hover img {
+    transform: scale(1.15);
+}
+
+.skill-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 18px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.skill-card h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.skill-card p {
+    color: #929bb2;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   6. PROJECTS SECTION
+========================================= */
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    padding: 30px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.35s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--purple);
+
+    box-shadow: 0 10px 35px rgba(155, 92, 255, 0.15);
+}
+
+.project-card h3 {
+    font-size: 21px;
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #aeb5c9;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.project-card span {
+    display: inline-block;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    background: rgba(155, 92, 255, 0.15);
+    color: #c7a5ff;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   7. RECOMMENDATIONS SECTION
+========================================= */
+
+.recommendations-section {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.recommendations-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.recommendation-card {
+    padding: 30px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.3s;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.recommendation-card p {
+    color: #c1c8d9;
+    font-size: 14px;
+    font-style: italic;
+}
+
+
+/* =========================================
+   8. ADD RECOMMENDATION FORM
+========================================= */
+
+.recommendation-form {
+    max-width: 650px;
+    margin: 70px auto 0;
+    text-align: center;
+}
+
+.recommendation-form h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.recommendation-form textarea {
+    width: 100%;
+    padding: 18px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    resize: vertical;
+
+    transition: 0.3s;
+}
+
+.recommendation-form textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.12);
+}
+
+.recommendation-form textarea::placeholder {
+    color: #7f8ba5;
+}
+
+.recommendation-form button {
+    margin-top: 20px;
+    padding: 13px 30px;
+
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+
+    border: none;
+    border-radius: 30px;
+
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.recommendation-form button:hover {
+    transform: scale(1.06);
+
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+}
+
+
+/* =========================================
+   9. HOME BUTTON
+========================================= */
+
+.home-button {
+    position: fixed;
+
+    right: 30px;
+    bottom: 30px;
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 32px;
+
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+
+    transition: 0.3s;
+    z-index: 500;
+}
+
+.home-button:hover {
+    transform: translateY(-7px) scale(1.08);
+}
+
+
+/* =========================================
+   10. POPUP
+========================================= */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2000;
+    padding: 20px;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 400px;
+
+    padding: 40px 30px;
+
+    background: #11182a;
+    border: 1px solid var(--blue);
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.2);
+
+    animation: popupAnimation 0.35s ease;
+}
+
+.popup-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.popup-box h2 {
+    margin-bottom: 12px;
+}
+
+.popup-box p {
+    color: #aeb5c9;
+    font-size: 14px;
+}
+
+.popup-box button {
+    margin-top: 25px;
+    padding: 11px 35px;
+
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+
+    border: none;
+    border-radius: 25px;
+
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer {
+    padding: 35px 15px;
+
+    text-align: center;
+
+    background: #050711;
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    color: #8992aa;
+    font-size: 13px;
+    margin: 5px;
+}
+
+
+/* =========================================
+   12. ANIMATIONS
+========================================= */
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+@keyframes popupAnimation {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .about-section {
+        gap: 40px;
+        padding: 80px 6%;
+    }
+
+    .about-image {
+        width: 280px;
+        height: 280px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .projects-container,
+    .recommendations-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 5%;
+    }
+
+    .navbar {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 70px 7%;
+    }
+
+    .about-image {
+        width: 230px;
+        height: 230px;
+    }
+
+    .about-content h1 {
+        font-size: 30px;
+    }
+
+    .typing-text {
+        font-size: 16px;
+    }
+
+    section:not(.about-section) {
+        padding: 65px 7%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-container,
+    .recommendations-container {
+        grid-template-columns: 1fr;
+    }
+
+    .home-button {
+        width: 48px;
+        height: 48px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+}
